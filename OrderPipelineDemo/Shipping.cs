@@ -1,3 +1,4 @@
+using System.Net.Http.Json;
 using Azure.Messaging.ServiceBus;
 
 namespace OrderPipelineDemo;
@@ -5,6 +6,15 @@ namespace OrderPipelineDemo;
 public interface ICarrier
 {
     Task BookAsync(Order order, CancellationToken cancellationToken);
+}
+
+public sealed class HttpCarrier(HttpClient http) : ICarrier
+{
+    public async Task BookAsync(Order order, CancellationToken cancellationToken)
+    {
+        using var response = await http.PostAsJsonAsync("bookings", order, cancellationToken);
+        response.EnsureSuccessStatusCode();
+    }
 }
 
 public sealed class ShippingRequests(ServiceBusSender sender)
@@ -27,11 +37,12 @@ public sealed class ShipmentHandler(ICarrier carrier)
         MaxAutoLockRenewalDuration = maxAutoLockRenewal,
     };
 
+    public Task ShipAsync(ServiceBusReceivedMessage message, CancellationToken cancellationToken) =>
+        carrier.BookAsync(message.Body.ToObjectFromJson<Order>()!, cancellationToken);
+
     public async Task HandleAsync(ProcessMessageEventArgs args)
     {
-        var order = args.Message.Body.ToObjectFromJson<Order>()!;
-
-        await carrier.BookAsync(order, args.CancellationToken);
+        await ShipAsync(args.Message, args.CancellationToken);
         await args.CompleteMessageAsync(args.Message, args.CancellationToken);
     }
 }

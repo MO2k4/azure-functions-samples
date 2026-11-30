@@ -1,0 +1,36 @@
+name: OrderPipelineLayered architecture tests
+
+on:
+  push:
+    paths:
+      - 'OrderPipelineLayered/**'
+      - 'OrderPipelineDemo/**'
+      - 'Directory.Build.props'
+      - 'Directory.Packages.props'
+      - 'global.json'
+      - '.github/workflows/orderpipeline-architecture.yml'
+  pull_request:
+    paths:
+      - 'OrderPipelineLayered/**'
+      - 'OrderPipelineDemo/**'
+      - 'Directory.Build.props'
+      - 'Directory.Packages.props'
+      - 'global.json'
+      - '.github/workflows/orderpipeline-architecture.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # Debug on purpose: ArchUnitNET reads the compiled IL, and Release builds can drop dependencies.
+      - run: dotnet test --project OrderPipelineLayered/OrderPipeline.ArchitectureTests --configuration Debug

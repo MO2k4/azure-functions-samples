@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AzureFunctionsVersion>v4</AzureFunctionsVersion>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Azure.Functions.Worker" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Sdk" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Storage.Queues" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../OrderPipeline.Application/OrderPipeline.Application.csproj" />
+    <!-- Only Program.cs may use this reference; OrderPipeline.ArchitectureTests enforces that -->
+    <ProjectReference Include="../OrderPipeline.Infrastructure/OrderPipeline.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

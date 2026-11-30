@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="OrderPipeline.Domain/OrderPipeline.Domain.csproj" />
+  <Project Path="OrderPipeline.Application/OrderPipeline.Application.csproj" />
+  <Project Path="OrderPipeline.Infrastructure/OrderPipeline.Infrastructure.csproj" />
+  <Project Path="OrderPipeline.Functions/OrderPipeline.Functions.csproj" />
+  <Project Path="OrderPipeline.ArchitectureTests/OrderPipeline.ArchitectureTests.csproj" />
+</Solution>

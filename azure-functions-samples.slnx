@@ -35,4 +35,9 @@
   <Project Path="MigrationDemo/Settlement.ContainerApp/Settlement.ContainerApp.csproj" />
   <Project Path="OrderPipelineDemo/OrderPipelineDemo.csproj" />
   <Project Path="OrderPipelineDemo.Tests/OrderPipelineDemo.Tests.csproj" />
+  <Project Path="OrderPipelineLayered/OrderPipeline.Domain/OrderPipeline.Domain.csproj" />
+  <Project Path="OrderPipelineLayered/OrderPipeline.Application/OrderPipeline.Application.csproj" />
+  <Project Path="OrderPipelineLayered/OrderPipeline.Infrastructure/OrderPipeline.Infrastructure.csproj" />
+  <Project Path="OrderPipelineLayered/OrderPipeline.Functions/OrderPipeline.Functions.csproj" />
+  <Project Path="OrderPipelineLayered/OrderPipeline.ArchitectureTests/OrderPipeline.ArchitectureTests.csproj" />
 </Solution>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../OrderPipeline.Domain/OrderPipeline.Domain.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Azure.Storage.Blobs" />  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../OrderPipeline.Application/OrderPipeline.Application.csproj" />
+  </ItemGroup>
+</Project>
